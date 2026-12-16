@@ -57,7 +57,7 @@ footer{padding:26px 0 36px;text-align:center;color:var(--mut);font-size:.82rem}
 </style>
 </head>
 <body>
-<div class="top">🎄 <b>Especial de fin de año:</b> practica antes de la cena · Solo <b>US$ <span class="p">7,99</span></b></div>
+<div class="top">🎄 <b>Especial de fin de año:</b> practica antes de la cena · Solo <b>US$ <span class="p">7,99</span></b> + impuestos locales</div>
 
 <header class="hero"><div class="w hg">
  <div>
@@ -68,7 +68,7 @@ footer{padding:26px 0 36px;text-align:center;color:var(--mut);font-size:.82rem}
   <div class="mt"><span>Pago único</span><span>Acceso inmediato</span><span>Garantía de 7 días</span></div>
  </div>
  <div class="hm"><img src="img/hero.jpg" alt="Rebanada de pastel de vainilla con fresa, suave y esponjoso" width="900" height="600">
-  <div class="chip"><small>Hoy, pago único</small><b>US$ <span class="p">7,99</span></b><small>45 recetas + 7 bonos</small></div></div>
+  <div class="chip"><small>Hoy, pago único</small><b>US$ <span class="p">7,99</span></b><small>+ impuestos locales</small></div></div>
 </div></header>
 
 <main>
@@ -147,7 +147,7 @@ footer{padding:26px 0 36px;text-align:center;color:var(--mut);font-size:.82rem}
   <div class="oi"><i>✓</i><div><h3><em>BONO</em>Planificador semanal</h3><p>Organiza qué hornear y arma tu lista de compras.</p></div></div>
   <div class="oi"><i>✓</i><div><h3><em>BONO</em>Delicias en 15 minutos</h3><p>Postres rápidos para cuando se antoja algo dulce.</p></div></div>
   <div class="oi"><i>✓</i><div><h3><em>BONO</em>Postres en vaso</h3><p>Postres en capas, sin horno, listos para servir o regalar.</p></div></div>
-  <div class="pr"><div class="t">Hoy, todo junto por solo</div><div class="a">US$ <span class="p">7,99</span></div><div class="t">Pago único · Acceso inmediato</div></div>
+  <div class="pr"><div class="t">Hoy, todo junto por solo</div><div class="a">US$ <span class="p">7,99</span></div><div class="t">+ impuestos locales · se cobra en tu moneda</div><div class="t">Pago único · Acceso inmediato</div></div>
   <a class="btn buy" href="#precio">SÍ, QUIERO MIS 45 RECETAS →</a>
  </div>
 </div></section>
@@ -183,7 +183,6 @@ const PIXEL_ID = "2410220736484066";       // pega aquí el ID del Pixel de Meta
 const precioEls=document.querySelectorAll('.p');for(const s of precioEls)s.textContent=PRECIO;
 for(const a of document.querySelectorAll('.buy')){
  if(LINK_HOTMART&&(a.closest('.oc')||a.closest('.fin')||a.closest('.st'))){a.href=LINK_HOTMART;a.rel='noopener'}
- a.addEventListener('click',()=>{if(window.fbq&&a.href.indexOf('pay.hotmart.com')>-1)fbq('track','InitiateCheckout')});
 }
 const faq=[
 ["¿Cómo recibo el recetario?","Al confirmarse el pago, Hotmart te envía el acceso a tu correo. Puedes abrirlo en el celular, la tablet o la computadora, las veces que quieras. Es un pago único."],
