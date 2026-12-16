@@ -183,7 +183,7 @@ const PIXEL_ID = "2410220736484066";       // pega aquí el ID del Pixel de Meta
 const precioEls=document.querySelectorAll('.p');for(const s of precioEls)s.textContent=PRECIO;
 for(const a of document.querySelectorAll('.buy')){
  if(LINK_HOTMART&&(a.closest('.oc')||a.closest('.fin')||a.closest('.st'))){a.href=LINK_HOTMART;a.rel='noopener'}
- a.addEventListener('click',()=>{if(window.fbq)fbq('track','InitiateCheckout')});
+ a.addEventListener('click',()=>{if(window.fbq&&a.href.indexOf('pay.hotmart.com')>-1)fbq('track','InitiateCheckout')});
 }
 const faq=[
 ["¿Cómo recibo el recetario?","Al confirmarse el pago, Hotmart te envía el acceso a tu correo. Puedes abrirlo en el celular, la tablet o la computadora, las veces que quieras. Es un pago único."],
