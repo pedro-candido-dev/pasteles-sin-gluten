@@ -183,7 +183,7 @@ const TIKTOK_PIXEL_ID = "DCL7P53C77UAJ64K5520";   // ID del Pixel de TikTok de e
 /* ========================== */
 const precioEls=document.querySelectorAll('.p');for(const s of precioEls)s.textContent=PRECIO;
 for(const a of document.querySelectorAll('.buy')){
- if(LINK_HOTMART&&(a.closest('.oc')||a.closest('.fin')||a.closest('.st'))){a.href=LINK_HOTMART;a.rel='noopener'}
+ if(LINK_HOTMART&&(a.closest('.oc')||a.closest('.fin')||a.closest('.st'))){a.href=LINK_HOTMART;a.rel='noopener';a.addEventListener('click',()=>{if(window.ttq)ttq.track('InitiateCheckout',{contents:[{content_id:'9273978',content_type:'product',content_name:'Pasteles Suaves Sin Gluten'}],value:parseFloat(PRECIO.replace(',','.')),currency:'USD'})})}
 }
 const faq=[
 ["¿Cómo recibo el recetario?","Al confirmarse el pago, Hotmart te envía el acceso a tu correo. Puedes abrirlo en el teléfono, la tablet o el PC, las veces que quieras. Es un pago único."],
