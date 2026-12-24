@@ -57,7 +57,7 @@ footer{padding:26px 0 36px;text-align:center;color:var(--mut);font-size:.82rem}
 </style>
 </head>
 <body>
-<div class="top">🎄 <b>Especial de fin de año:</b> practica antes de la cena · Solo <b>US$ <span class="p">7,99</span></b> + impuestos locales · se cobra en tu moneda</div>
+<div class="top">🎄 <b>Especial de fin de año:</b> practica antes de la cena · Solo <b class="px">US$ 6,99</b> <span class="tx">+ impuestos locales</span></div>
 
 <header class="hero"><div class="w hg">
  <div>
@@ -68,7 +68,7 @@ footer{padding:26px 0 36px;text-align:center;color:var(--mut);font-size:.82rem}
   <div class="mt"><span>Pago único</span><span>Acceso inmediato</span><span>Garantía de 7 días</span></div>
  </div>
  <div class="hm"><img src="img/hero.jpg" alt="Rebanada de pastel de vainilla con fresa, suave y esponjoso" width="900" height="600">
-  <div class="chip"><small>Hoy, pago único</small><b>US$ <span class="p">7,99</span></b><small>+ impuestos · en tu moneda</small></div></div>
+  <div class="chip"><small>Hoy, pago único</small><b class="px">US$ 6,99</b><small class="tx">+ impuestos locales</small></div></div>
 </div></header>
 
 <main>
@@ -147,7 +147,7 @@ footer{padding:26px 0 36px;text-align:center;color:var(--mut);font-size:.82rem}
   <div class="oi"><i>✓</i><div><h3><em>BONO</em>Planificador semanal</h3><p>Organiza qué hornear y arma tu lista de compras.</p></div></div>
   <div class="oi"><i>✓</i><div><h3><em>BONO</em>Delicias en 15 minutos</h3><p>Postres rápidos para cuando se antoja algo dulce.</p></div></div>
   <div class="oi"><i>✓</i><div><h3><em>BONO</em>Postres en vaso</h3><p>Postres en capas, sin horno, listos para servir o regalar.</p></div></div>
-  <div class="pr"><div class="t">Hoy, todo junto por solo</div><div class="a">US$ <span class="p">7,99</span></div><div class="t">+ impuestos locales · se cobra en tu moneda</div><div class="t">Pago único · Acceso inmediato</div></div>
+  <div class="pr"><div class="t">Hoy, todo junto por solo</div><div class="a px">US$ 6,99</div><div class="t tx">+ impuestos locales</div><div class="t">Pago único · Acceso inmediato</div></div>
   <a class="btn buy" href="#precio">SÍ, QUIERO MIS 45 RECETAS →</a>
  </div>
 </div></section>
@@ -165,13 +165,13 @@ footer{padding:26px 0 36px;text-align:center;color:var(--mut);font-size:.82rem}
 <section class="fin"><div class="w">
  <h2>¿Y si esta vez sí te sale esponjoso?</h2>
  <p class="lead">Empieza esta semana con la receta que más te guste y llega a la mesa de fin de año con un pastel que todos quieran repetir.</p>
- <a class="btn buy" href="#precio">SÍ, QUIERO MIS 45 RECETAS · US$ <span class="p">7,99</span></a>
+ <a class="btn buy" href="#precio">SÍ, QUIERO MIS 45 RECETAS · <span class="px">US$ 6,99</span></a>
  <div class="mt" style="justify-content:center"><span>Pago único</span><span>Acceso inmediato</span><span>Garantía de 7 días</span></div>
 </div></section>
 </main>
 
 <footer><div class="w">Sabor Claro · Producto digital vendido y entregado por Hotmart.<br>Contenido de repostería, no reemplaza la orientación médica o nutricional. Este sitio no forma parte de Facebook ni de Meta.<br>Fotos: Pexels.</div></footer>
-<div class="st" id="st"><a class="btn buy" href="#precio">Quiero mis 45 recetas · US$ <span class="p">7,99</span></a></div>
+<div class="st" id="st"><a class="btn buy" href="#precio">Quiero mis 45 recetas · <span class="px">US$ 6,99</span></a></div>
 
 <script>
 {
@@ -181,9 +181,14 @@ const PRECIO = "6,99";
 const PIXEL_ID = "2410220736484066";       // pega aquí el ID del Pixel de Meta de este producto (opcional)
 const TIKTOK_PIXEL_ID = "DCL7P53C77UAJ64K5520";   // ID del Pixel de TikTok de este producto (opcional)
 /* ========================== */
-const precioEls=document.querySelectorAll('.p');for(const s of precioEls)s.textContent=PRECIO;
+// Precio final aproximado por país (visto en el checkout de Hotmart el 24/12/2026). Si cambias el precio, actualiza aquí.
+const PRECIO_LOCAL={MX:["$171 MXN","aprox., IVA incluido"],CO:["$25.300 COP","aprox."]};
+const TZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){return ""}})();
+const PAIS=/^America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Hermosillo|Mazatlan|Bahia_Banderas|Tijuana)$/.test(TZ)?"MX":TZ==="America/Bogota"?"CO":"";
+const [PX,TX]=PRECIO_LOCAL[PAIS]||["US$ "+PRECIO,"+ impuestos locales · se cobra en tu moneda"];
+document.querySelectorAll('.px').forEach(e=>e.textContent=PX);document.querySelectorAll('.tx').forEach(e=>e.textContent=TX);
 for(const a of document.querySelectorAll('.buy')){
- if(LINK_HOTMART&&(a.closest('.oc')||a.closest('.fin')||a.closest('.st'))){a.href=LINK_HOTMART;a.rel='noopener';a.addEventListener('click',()=>{if(window.ttq)ttq.track('InitiateCheckout',{contents:[{content_id:'9273978',content_type:'product',content_name:'Pasteles Suaves Sin Gluten'}],value:parseFloat(PRECIO.replace(',','.')),currency:'USD'})})}
+ if(LINK_HOTMART&&(a.closest('.oc')||a.closest('.fin'))){a.href=LINK_HOTMART;a.rel='noopener';a.addEventListener('click',()=>{if(window.ttq)ttq.track('InitiateCheckout',{contents:[{content_id:'9273978',content_type:'product',content_name:'Pasteles Suaves Sin Gluten'}],value:parseFloat(PRECIO.replace(',','.')),currency:'USD'})})}
 }
 const faq=[
 ["¿Cómo recibo el recetario?","Al confirmarse el pago, Hotmart te envía el acceso a tu correo. Puedes abrirlo en el teléfono, la tablet o el PC, las veces que quieras. Es un pago único."],
